@@ -1,1 +1,23 @@
 
+
+name: inzu_rc_car
+description: INZU RC Car Bluetooth Controller with ESP32 Camera
+publish_to: 'none'
+
+version: 1.0.0+1
+
+environment:
+  sdk: '>=3.4.0 <4.0.0'
+
+dependencies:
+  flutter:
+    sdk: flutter
+  bluetooth_serial_next: ^0.1.1
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: ^4.0.0
+
+flutter:
+  uses-material-design: true
