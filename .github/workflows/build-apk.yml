@@ -1,0 +1,51 @@
+
+name: Build INZU RC CAR APK
+
+on:
+  push:
+    branches:
+      - main
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Install Flutter
+        uses: subosito/flutter-action@v2
+        with:
+          channel: stable
+          cache: true
+
+      - name: Check Flutter version
+        run: flutter --version
+
+      - name: Generate Android project
+        run: |
+          flutter create \
+            --project-name inzu_rc_car \
+            --org com.inzu \
+            --platforms android \
+            /tmp/inzu_scaffold
+          mkdir -p android
+          cp -R /tmp/inzu_scaffold/android/. android/
+
+      - name: Install dependencies
+        run: flutter pub get
+
+      - name: Build release APK
+        run: flutter build apk --release
+
+      - name: Upload APK
+        uses: actions/upload-artifact@v4
+        with:
+          name: INZU-RC-CAR-APK
+          path: build/app/outputs/flutter-apk/app-release.apk
+          if-no-files-found: error
