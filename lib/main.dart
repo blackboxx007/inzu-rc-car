@@ -1,4 +1,5 @@
 
+
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:bluetooth_serial_next/bluetooth_serial_next.dart';
@@ -174,9 +175,7 @@ class _CarHomePageState extends State<CarHomePage> {
             const SizedBox(height: 5),
             Text(
               label,
-              style: const TextStyle(
-                fontWeight: FontWeight.bold,
-              ),
+              style: const TextStyle(fontWeight: FontWeight.bold),
             ),
           ],
         ),
@@ -204,6 +203,23 @@ class _CarHomePageState extends State<CarHomePage> {
         ),
         centerTitle: true,
         backgroundColor: const Color(0xFF101A2B),
+        actions: [
+          IconButton(
+            tooltip: 'Live Camera',
+            icon: const Icon(
+              Icons.videocam,
+              color: Colors.cyanAccent,
+            ),
+            onPressed: () {
+              Navigator.push(
+                context,
+                MaterialPageRoute(
+                  builder: (context) => const CameraScreen(),
+                ),
+              );
+            },
+          ),
+        ],
       ),
       body: SafeArea(
         child: SingleChildScrollView(
@@ -320,12 +336,9 @@ class _CarHomePageState extends State<CarHomePage> {
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  controlButton(
-                    'LEFT',
-                    Icons.arrow_back,
-                    'L',
-                  ),
+                  controlButton('LEFT', Icons.arrow_back, 'L'),
                   const SizedBox(width: 12),
+
                   GestureDetector(
                     onTap: () => sendCommand('S'),
                     child: Container(
@@ -334,9 +347,7 @@ class _CarHomePageState extends State<CarHomePage> {
                       decoration: BoxDecoration(
                         color: Colors.red.shade900,
                         borderRadius: BorderRadius.circular(18),
-                        border: Border.all(
-                          color: Colors.redAccent,
-                        ),
+                        border: Border.all(color: Colors.redAccent),
                       ),
                       child: const Column(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -356,12 +367,9 @@ class _CarHomePageState extends State<CarHomePage> {
                       ),
                     ),
                   ),
+
                   const SizedBox(width: 12),
-                  controlButton(
-                    'RIGHT',
-                    Icons.arrow_forward,
-                    'R',
-                  ),
+                  controlButton('RIGHT', Icons.arrow_forward, 'R'),
                 ],
               ),
 
@@ -391,9 +399,7 @@ class _CarHomePageState extends State<CarHomePage> {
                 label: speed.toString(),
                 activeColor: Colors.cyanAccent,
                 onChanged: connected
-                    ? (value) {
-                        setState(() => speed = value.round());
-                      }
+                    ? (value) => setState(() => speed = value.round())
                     : null,
                 onChangeEnd: (value) {
                   sendCommand('V${value.round()}');
@@ -416,15 +422,15 @@ class _CarHomePageState extends State<CarHomePage> {
                 ),
               ),
 
-              const SizedBox(height: 16),
+              const SizedBox(height: 15),
 
               SizedBox(
                 width: double.infinity,
                 child: ElevatedButton.icon(
                   style: ElevatedButton.styleFrom(
-                    backgroundColor: const Color(0xFF123B50),
+                    backgroundColor: const Color(0xFF16415A),
                     foregroundColor: Colors.cyanAccent,
-                    padding: const EdgeInsets.all(16),
+                    padding: const EdgeInsets.all(15),
                   ),
                   onPressed: () {
                     Navigator.push(
