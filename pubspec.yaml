@@ -1,7 +1,6 @@
 
 
 
-```yaml
 name: inzu_rc_car
 description: INZU RC Car Bluetooth Controller with ESP32 Camera
 publish_to: 'none'
@@ -24,5 +23,4 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
-```
 
