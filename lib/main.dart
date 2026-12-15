@@ -2,6 +2,7 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:bluetooth_serial_next/bluetooth_serial_next.dart';
+import 'camera_screen.dart';
 
 void main() {
   runApp(const InzuCarApp());
@@ -63,6 +64,7 @@ class _CarHomePageState extends State<CarHomePage> {
       final found = await bluetooth.bondedDevices();
 
       if (!mounted) return;
+
       setState(() {
         devices = found;
         status = found.isEmpty
@@ -85,12 +87,14 @@ class _CarHomePageState extends State<CarHomePage> {
 
     try {
       await port?.close();
+
       port = await bluetooth.open(
         device.address,
         timeout: const Duration(seconds: 20),
       );
 
       if (!mounted) return;
+
       setState(() {
         connected = true;
         status = 'CONNECTED TO ${device.name ?? "DEVICE"}';
@@ -105,6 +109,7 @@ class _CarHomePageState extends State<CarHomePage> {
       });
     } catch (e) {
       if (!mounted) return;
+
       setState(() {
         connected = false;
         status = 'CONNECTION FAILED: $e';
@@ -121,6 +126,7 @@ class _CarHomePageState extends State<CarHomePage> {
       await port!.writeText(command);
     } catch (e) {
       if (!mounted) return;
+
       setState(() {
         connected = false;
         status = 'BLUETOOTH ERROR';
@@ -134,6 +140,7 @@ class _CarHomePageState extends State<CarHomePage> {
     port = null;
 
     if (!mounted) return;
+
     setState(() {
       connected = false;
       status = 'DISCONNECTED';
@@ -155,16 +162,22 @@ class _CarHomePageState extends State<CarHomePage> {
         decoration: BoxDecoration(
           color: const Color(0xFF17243A),
           borderRadius: BorderRadius.circular(18),
-          border: Border.all(color: Colors.cyanAccent, width: 1.2),
+          border: Border.all(
+            color: Colors.cyanAccent,
+            width: 1.2,
+          ),
         ),
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
             Icon(icon, color: Colors.cyanAccent, size: 30),
             const SizedBox(height: 5),
-            Text(label, style: const TextStyle(
-              fontWeight: FontWeight.bold,
-            )),
+            Text(
+              label,
+              style: const TextStyle(
+                fontWeight: FontWeight.bold,
+              ),
+            ),
           ],
         ),
       ),
@@ -296,14 +309,22 @@ class _CarHomePageState extends State<CarHomePage> {
 
               const SizedBox(height: 18),
 
-              controlButton('FORWARD', Icons.arrow_upward, 'F'),
+              controlButton(
+                'FORWARD',
+                Icons.arrow_upward,
+                'F',
+              ),
 
               const SizedBox(height: 10),
 
               Row(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  controlButton('LEFT', Icons.arrow_back, 'L'),
+                  controlButton(
+                    'LEFT',
+                    Icons.arrow_back,
+                    'L',
+                  ),
                   const SizedBox(width: 12),
                   GestureDetector(
                     onTap: () => sendCommand('S'),
@@ -313,7 +334,9 @@ class _CarHomePageState extends State<CarHomePage> {
                       decoration: BoxDecoration(
                         color: Colors.red.shade900,
                         borderRadius: BorderRadius.circular(18),
-                        border: Border.all(color: Colors.redAccent),
+                        border: Border.all(
+                          color: Colors.redAccent,
+                        ),
                       ),
                       child: const Column(
                         mainAxisAlignment: MainAxisAlignment.center,
@@ -325,20 +348,30 @@ class _CarHomePageState extends State<CarHomePage> {
                           ),
                           Text(
                             'STOP',
-                            style: TextStyle(fontWeight: FontWeight.bold),
+                            style: TextStyle(
+                              fontWeight: FontWeight.bold,
+                            ),
                           ),
                         ],
                       ),
                     ),
                   ),
                   const SizedBox(width: 12),
-                  controlButton('RIGHT', Icons.arrow_forward, 'R'),
+                  controlButton(
+                    'RIGHT',
+                    Icons.arrow_forward,
+                    'R',
+                  ),
                 ],
               ),
 
               const SizedBox(height: 10),
 
-              controlButton('BACKWARD', Icons.arrow_downward, 'B'),
+              controlButton(
+                'BACKWARD',
+                Icons.arrow_downward,
+                'B',
+              ),
 
               const SizedBox(height: 25),
 
@@ -358,7 +391,9 @@ class _CarHomePageState extends State<CarHomePage> {
                 label: speed.toString(),
                 activeColor: Colors.cyanAccent,
                 onChanged: connected
-                    ? (value) => setState(() => speed = value.round())
+                    ? (value) {
+                        setState(() => speed = value.round());
+                      }
                     : null,
                 onChangeEnd: (value) {
                   sendCommand('V${value.round()}');
@@ -378,6 +413,29 @@ class _CarHomePageState extends State<CarHomePage> {
                   onPressed: connected ? disconnect : null,
                   icon: const Icon(Icons.bluetooth_disabled),
                   label: const Text('DISCONNECT'),
+                ),
+              ),
+
+              const SizedBox(height: 16),
+
+              SizedBox(
+                width: double.infinity,
+                child: ElevatedButton.icon(
+                  style: ElevatedButton.styleFrom(
+                    backgroundColor: const Color(0xFF123B50),
+                    foregroundColor: Colors.cyanAccent,
+                    padding: const EdgeInsets.all(16),
+                  ),
+                  onPressed: () {
+                    Navigator.push(
+                      context,
+                      MaterialPageRoute(
+                        builder: (context) => const CameraScreen(),
+                      ),
+                    );
+                  },
+                  icon: const Icon(Icons.videocam),
+                  label: const Text('OPEN LIVE CAMERA'),
                 ),
               ),
             ],
